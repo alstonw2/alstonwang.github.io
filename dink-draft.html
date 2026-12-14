@@ -328,60 +328,112 @@
     }
 
     /* ── PROOF STATS ── */
-    .poc-stats {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr 1fr;
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      margin: 32px 0 28px;
+    .stat-strip {
+      width: 100%;
+      max-width: 720px;
+      border-collapse: collapse;
+      margin: 28px 0 40px;
     }
-    .stat-card { background: var(--bg); padding: 28px 24px 26px; min-width: 0; }
-    .stat-number {
-      font-family: var(--serif);
-      font-size: clamp(2rem, 3vw, 2.85rem);
+    .stat-strip th,
+    .stat-strip td {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .stat-strip tr:last-child th,
+    .stat-strip tr:last-child td { border-bottom: 1px solid var(--line); }
+    .stat-strip th {
+      text-align: left;
       font-weight: 300;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      font-variant-numeric: tabular-nums;
+      font-size: 0.98rem;
+      color: var(--ink);
+      padding-right: 24px;
     }
-    .stat-label {
+    .stat-strip th span {
+      display: block;
+      margin-top: 4px;
       font-family: var(--mono);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
+      font-weight: 400;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      line-height: 1.45;
     }
-    .stat-note {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .stat-strip td {
+      text-align: right;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       color: var(--ink);
-      line-height: 1.4;
     }
-    .stat-card-lead .stat-note {
-      margin-top: 12px;
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
+
+    /* ── PHONE SHOTS ── */
+    .phones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 36px;
+      align-items: start;
+      max-width: 720px;
+      margin-top: 8px;
     }
-    .shipped {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .phones figure { margin: 0; min-width: 0; }
+    .phone {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 16px 40px rgba(26, 25, 22, 0.06);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .phones figcaption {
+      margin-top: 14px;
+      max-width: 34ch;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #4A4845;
+    }
+
+    /* ── DECISIONS ── */
+    .decisions {
       list-style: none;
+      max-width: 760px;
+      border-top: 1px solid var(--line);
     }
-    .shipped li {
+    .decisions li {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px 16px;
+      align-items: baseline;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .decisions .n {
       font-family: var(--mono);
       font-size: 0.62rem;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 8px 12px;
+      color: var(--accent);
+    }
+    .decisions h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .decisions p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #4A4845;
+      max-width: 62ch;
     }
 
     /* ── NEXT EVENT ── */
@@ -550,8 +602,7 @@
       .hero-meta { max-width: none; }
     }
     @media (max-width: 800px) {
-      .poc-stats { grid-template-columns: 1fr 1fr; }
-      .stat-card-lead { grid-column: 1 / -1; }
+      .phones { grid-template-columns: minmax(0, 420px); }
     }
     @media (max-width: 900px) {
       nav { padding: 20px 22px; }
@@ -746,9 +797,9 @@
   <section id="sideout">
     <div class="section-header reveal">
       <span class="section-number">03</span>
-      <h2 class="section-title">Sideout <em>Slam</em></h2>
+      <h2 class="section-title">Proof of <em>concept</em></h2>
     </div>
-    <p class="dateline reveal"><span>Sunday, December 13, 2026</span><span>Men's Doubles Pro</span><span>Proof of concept</span></p>
+    <p class="dateline reveal"><span>Sideout Slam</span><span>Sunday, December 13, 2026</span><span>Men's Doubles Pro</span></p>
     <div class="prose reveal">
       <p>
         The first contest ran on the men's pro doubles draw. Fans entered on a
@@ -756,33 +807,92 @@
         on a page built to be opened and shared from a phone.
       </p>
     </div>
-    <div class="poc-stats reveal">
-      <article class="stat-card stat-card-lead">
-        <p class="stat-number">151.78</p>
-        <p class="stat-label">Co-champions, tied</p>
-        <p class="stat-note">Third place missed by 1.51</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-number">16</p>
-        <p class="stat-label">Contest entries</p>
-        <p class="stat-note">From 15 people</p>
-      </article>
-      <article class="stat-card">
-        <p class="stat-number">345</p>
-        <p class="stat-label">Tournament players</p>
-        <p class="stat-note">12 states, 3 countries</p>
-      </article>
+    <table class="stat-strip reveal">
+      <tbody>
+        <tr>
+          <th scope="row">Entries</th>
+          <td>16</td>
+        </tr>
+        <tr>
+          <th scope="row">Players</th>
+          <td>15</td>
+        </tr>
+        <tr>
+          <th scope="row">Winning score<span>A tie, prize shared</span></th>
+          <td>151.78</td>
+        </tr>
+        <tr>
+          <th scope="row">Entry goal for Rain City Rumble</th>
+          <td>~100</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="phones reveal">
+      <figure>
+        <div class="phone">
+          <img
+            src="images/dink-draft/entry-form.png"
+            width="780"
+            height="1772"
+            alt="Sideout Slam Fantasy entry form on a phone. The rules sit at the top: pick 3 teams, one from each seed group, with the prize, tiebreaker, and deadline. Below, each first-seed team shows a multiplier, pool points, and win points beside the names."
+            loading="lazy">
+        </div>
+        <figcaption>The entry form: rules sit next to each pick.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <img
+            src="images/dink-draft/results.png"
+            width="780"
+            height="1558"
+            alt="Sideout Slam Fantasy final results on a phone. Dennis A and Mia N are tied at 151.78, Anish G is at 150.27, and Huan N and Johnny T are tied at 113.60. Each row shows rank, name, and total."
+            loading="lazy">
+        </div>
+        <figcaption>Live results: rank, name and total first, math on demand.</figcaption>
+      </figure>
     </div>
-    <ul class="shipped reveal">
-      <li>Live entry form</li>
-      <li>Scored from the official bracket</li>
-      <li>Shareable mobile results</li>
-    </ul>
+  </section>
+
+  <section id="decisions">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Decisions and <em>tradeoffs</em></h2>
+    </div>
+    <ol class="decisions reveal">
+      <li>
+        <span class="n">01</span>
+        <div>
+          <h3>Multipliers instead of plain points</h3>
+          <p>Favorites score less and underdogs score more, so picking well beats picking the obvious favorites.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <div>
+          <h3>No bonus for winning your pool</h3>
+          <p>Kept the scoring to finish plus playoff run, so it stays easy to follow.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <div>
+          <h3>Turned down a bonus for stepping into a lower-rated event</h3>
+          <p>It would reward players for sandbagging and unbalance the brackets.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">04</span>
+        <div>
+          <h3>Ties</h3>
+          <p>Sideout Slam's tie was shared, not drawn. Future contests ask everyone to guess the final's total points, and the closest guess wins the tiebreak.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
   <section id="next">
     <div class="section-header reveal">
-      <span class="section-number">04</span>
+      <span class="section-number">05</span>
       <h2 class="section-title">Next on the <em>calendar</em></h2>
     </div>
     <article class="next-event reveal">
@@ -803,7 +913,7 @@
 
   <section id="season">
     <div class="section-header reveal">
-      <span class="section-number">05</span>
+      <span class="section-number">06</span>
       <h2 class="section-title">Follow them <em>all season</em></h2>
     </div>
     <div class="prose reveal">
@@ -837,7 +947,7 @@
 
   <section id="role">
     <div class="section-header reveal">
-      <span class="section-number">06</span>
+      <span class="section-number">07</span>
       <h2 class="section-title">My <em>role</em></h2>
     </div>
     <div class="prose reveal">
