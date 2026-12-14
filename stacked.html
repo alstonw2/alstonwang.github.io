@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <title>Stacked — Alston Wang</title>
   <meta name="description" content="Partner matching for pickleball doubles, built spec-first. Product design case study." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +89,7 @@
       text-decoration: none;
       color: var(--muted);
       transition: color 0.2s;
+      white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--ink); }
 
@@ -380,6 +382,16 @@
       * { cursor: auto; }
       #cursor, #cursor-ring { display: none; }
     }
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px 14px;
+      }
+      .nav-links { gap: 12px 16px; flex-wrap: wrap; width: 100%; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.1em; }
+    }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
@@ -400,7 +412,7 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="photography.html">Photography</a></li>
       <li><a href="remnant.html">Remnant</a></li>
-      <li><a href="stacked.html" class="active">Stacked</a></li>
+      <li><a href="dink-draft.html">Dink Draft</a></li>
     </ul>
   </nav>
 

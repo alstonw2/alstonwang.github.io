@@ -92,6 +92,7 @@
       text-decoration: none;
       color: var(--muted);
       transition: color 0.2s;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--ink); }
     /* Keep anchored sections clear of the fixed header */
@@ -454,16 +455,26 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 28px; }
+      nav { padding: 20px 22px; }
       #home { grid-template-columns: 1fr; padding: 120px 28px 80px; gap: 48px; }
       .hero-right { padding-left: 0; border-left: none; border-top: 1px solid var(--line); padding-top: 48px; }
       section { padding: 80px 28px; }
       #photography { padding: 80px 28px; }
       #about .about-grid { grid-template-columns: 1fr; gap: 48px; }
-.photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
       .photo-cell { grid-column: auto !important; grid-row: auto !important; height: 180px; }
       footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 28px; }
       .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+    }
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px 14px;
+      }
+      .nav-links { gap: 12px 16px; flex-wrap: wrap; width: 100%; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.1em; }
     }
   </style>
 </head>
@@ -479,7 +490,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="photography.html">Photography</a></li>
       <li><a href="remnant.html">Remnant</a></li>
-      <li><a href="stacked.html">Stacked</a></li>
+      <li><a href="dink-draft.html">Dink Draft</a></li>
     </ul>
   </nav>
 
@@ -513,7 +524,7 @@
           My work lives at the intersection of people and process: understanding what a team needs, designing how it should work, and making decisions that hold up under pressure. I've collaborated with engineers, designers, and sales leaders, learning how to translate business &amp; technical requirements across stakeholders along the way.
         </p>
         <p>
-          Outside of work, I enjoy <a href="photography.html" style="color:var(--accent);text-decoration:none;">taking photos</a>. I also compete in pickleball tournaments at the 5.0 level and I'm always looking for the next tournament — follow the journey on Instagram <a href="https://www.instagram.com/alston_pb/" target="_blank" style="color:var(--accent);text-decoration:none;">@alston_pb</a>.
+          Outside of work, I enjoy <a href="photography.html" style="color:var(--accent);text-decoration:none;">taking photos</a>. I also compete in pickleball tournaments at the 5.0 level and I'm always looking for the next tournament — follow the journey on Instagram <a href="https://www.instagram.com/alston_pb/" target="_blank" style="color:var(--accent);text-decoration:none;">@alston_pb</a>. Alongside that, I'm building <a href="dink-draft.html" style="color:var(--accent);text-decoration:none;">Dink Draft</a>, a skill-based fantasy contest for the Cloud 11 Circuit.
         </p>
         <div class="about-experience">
           <div class="exp-item">
@@ -556,7 +567,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-number">1</div>
-            <div class="stat-label">Idea in progress</div>
+            <div class="stat-label">Skill-based contest</div>
           </div>
         </div>
       </div>
