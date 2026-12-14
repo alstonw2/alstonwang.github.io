@@ -91,6 +91,7 @@
       text-decoration: none;
       color: var(--muted);
       transition: color 0.2s;
+      white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--ink); }
     /* Keep anchored sections clear of the fixed header */
@@ -348,7 +349,7 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 28px; }
+      nav { padding: 20px 22px; }
       .page-hero { padding: 120px 28px 60px; }
       .photo-section { padding: 64px 28px; }
       .landscape-strip {
@@ -361,6 +362,16 @@
       }
       footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 28px; }
       .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+    }
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px 14px;
+      }
+      .nav-links { gap: 12px 16px; flex-wrap: wrap; width: 100%; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.1em; }
     }
   </style>
 </head>
@@ -376,7 +387,7 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="photography.html" class="active">Photography</a></li>
       <li><a href="remnant.html">Remnant</a></li>
-      <li><a href="stacked.html">Stacked</a></li>
+      <li><a href="dink-draft.html">Dink Draft</a></li>
     </ul>
   </nav>
 
