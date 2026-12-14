@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stacked — Alston Wang</title>
+  <meta name="robots" content="noindex" />
   <meta name="description" content="Partner matching for pickleball doubles, built spec-first. Product design case study." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,8 +371,8 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 28px; gap: 20px; }
-      .nav-links { gap: 22px; }
+      nav { padding: 20px 24px; gap: 14px 20px; flex-wrap: wrap; align-items: flex-start; }
+      .nav-links { gap: 12px 16px; flex-wrap: wrap; justify-content: flex-end; }
       .page-hero { padding: 130px 28px 56px; }
       section { padding: 64px 28px; }
       .closing { padding: 80px 28px; }
@@ -379,6 +380,10 @@
       .rel-row, .tr, .tr dl { grid-template-columns: 1fr; gap: 10px; }
       * { cursor: auto; }
       #cursor, #cursor-ring { display: none; }
+    }
+    @media (max-width: 680px) {
+      nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { justify-content: flex-start; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -400,7 +405,7 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="photography.html">Photography</a></li>
       <li><a href="remnant.html">Remnant</a></li>
-      <li><a href="stacked.html" class="active">Stacked</a></li>
+      <li><a href="fantasy.html" data-product-name>[Product Name]</a></li>
     </ul>
   </nav>
 
@@ -707,6 +712,7 @@
     <span class="footer-copy">© 2026 Alston Wang</span>
   </footer>
 
+  <script src="product-name.js"></script>
   <script>
     // Custom cursor
     const cursor = document.getElementById('cursor');

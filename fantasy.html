@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-product-name>[Product Name] — Alston Wang</title>
+  <meta data-product-name name="description" content="[Product Name] is a skill-based fantasy pickleball contest for Cloud 11 Seattle tournaments. Fans pick three pro teams. Not betting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F2;
+      --ink: #1A1916;
+      --muted: #9A9690;
+      --accent: #C4571A;
+      --line: #E2DED8;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    * { cursor: none; }
+    #cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.4;
+      transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 56px;
+      background: rgba(247, 245, 242, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      flex: 0 0 auto;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 14px 32px;
+      list-style: none;
+      min-width: 0;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 160px 56px 0;
+    }
+    .page-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .page-kicker {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 8vw, 6.75rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 32px;
+      max-width: 14ch;
+    }
+    .page-title em { font-style: italic; color: var(--ink); }
+    .page-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #4A4845;
+      max-width: 560px;
+    }
+    .page-with {
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .page-hero .page-eyebrow,
+    .page-hero .page-kicker,
+    .page-hero .page-title,
+    .page-hero .page-desc,
+    .page-hero .page-with {
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+    .page-hero .page-eyebrow { animation-delay: 0.1s; }
+    .page-hero .page-kicker  { animation-delay: 0.16s; }
+    .page-hero .page-title   { animation-delay: 0.25s; }
+    .page-hero .page-desc    { animation-delay: 0.4s; }
+    .page-hero .page-with    { animation-delay: 0.5s; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      margin-top: 72px;
+    }
+    .hero-metrics div {
+      background: var(--bg);
+      padding: 36px 28px 40px 0;
+    }
+    .hero-metrics div + div { padding-left: 28px; }
+    .hero-metrics strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .hero-metrics span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 56px; scroll-margin-top: 96px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .section-number {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      flex: 0 0 auto;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .section-title em { font-style: italic; color: var(--muted); }
+
+    .prose { max-width: 640px; }
+    .prose p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #4A4845;
+      margin-bottom: 22px;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 400; color: var(--ink); }
+
+    .lede {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink);
+      max-width: 28ch;
+      margin-bottom: 28px;
+    }
+
+    /* ── FORMULA + BOARDS ── */
+    .formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 16px;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .formula .part {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.2;
+    }
+    .formula .op {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-style: normal;
+    }
+    .formula-note {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #4A4845;
+    }
+
+    .boards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 36px;
+    }
+    .board { background: var(--bg); padding: 32px 32px 8px; }
+    .board-tag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .board h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .board .board-note {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #4A4845;
+      margin-bottom: 8px;
+      max-width: 36ch;
+    }
+    .points { list-style: none; }
+    .points li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+    .points .place {
+      font-size: 0.92rem;
+      color: #4A4845;
+    }
+    .points .pts {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .points .pts.zero { color: var(--muted); }
+
+    /* ── SIDEOUT ── */
+    .slam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 0;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: -16px 0 40px;
+    }
+    .slam-meta span:not(:last-child)::after {
+      content: "·";
+      margin: 0 0.7em;
+    }
+    .results {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .result {
+      background: var(--bg);
+      padding: 36px 32px;
+    }
+    .result-num {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 6vw, 5.2rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .result-label {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 22ch;
+    }
+    .ran {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-top: none;
+    }
+    .ran div {
+      background: var(--bg);
+      padding: 26px 22px;
+    }
+    .ran strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .ran span {
+      display: block;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #4A4845;
+    }
+    .event-note {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      max-width: 640px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #4A4845;
+    }
+    .event-note b {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* ── NEXT ── */
+    .next-band {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .next-band .section-title { color: var(--bg); }
+    .next-band .section-title em { color: #B5B1AB; }
+    .next-band .section-number,
+    .next-band .next-kicker { color: #E39B62; }
+    .next-kicker {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .next-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 40px 72px;
+      align-items: end;
+    }
+    .next-dates {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.25;
+    }
+    .divisions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .divisions span {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border: 1px solid #3A3834;
+      color: #C8C4BC;
+    }
+    .next-target {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #C8C4BC;
+      max-width: 42ch;
+    }
+
+    /* ── DIAGRAM ── */
+    .diagram { margin-top: 8px; }
+    .diagram-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      background: #F3F1EC;
+    }
+    .diagram-scroll img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .diagram figcaption {
+      margin-top: 16px;
+      max-width: 640px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #4A4845;
+    }
+    .diagram-open {
+      display: none;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 3px;
+    }
+
+    /* ── ROLE ── */
+    .role-list {
+      max-width: 720px;
+      border-top: 1px solid var(--line);
+    }
+    .role-list li {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .role-list .k {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .role-list .v {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #4A4845;
+    }
+
+    .closing-line {
+      margin-top: 48px;
+      max-width: 26ch;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name { font-family: var(--serif); font-size: 1rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 32px; list-style: none; }
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; align-items: flex-start; }
+      .nav-links { gap: 12px 16px; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .page-hero { padding: 128px 24px 0; }
+      section { padding: 64px 24px; }
+      .hero-metrics { grid-template-columns: 1fr; margin-top: 48px; }
+      .hero-metrics div,
+      .hero-metrics div + div { padding: 22px 0; }
+      .boards { grid-template-columns: 1fr; }
+      .results { grid-template-columns: 1fr; }
+      .ran { grid-template-columns: 1fr 1fr; }
+      .role-list li { grid-template-columns: 1fr; gap: 6px; }
+      .next-band { padding: 64px 24px; }
+      .next-layout { grid-template-columns: 1fr; gap: 28px; }
+      footer { padding: 40px 24px; flex-direction: column; gap: 24px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+      .diagram-open { display: inline-block; }
+      * { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+    @media (max-width: 680px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links { justify-content: flex-start; }
+      .page-hero { padding-top: 156px; }
+      .ran { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .page-hero .page-eyebrow,
+      .page-hero .page-kicker,
+      .page-hero .page-title,
+      .page-hero .page-desc,
+      .page-hero .page-with { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Alston Wang</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="remnant.html">Remnant</a></li>
+      <li><a href="fantasy.html" class="active" data-product-name>[Product Name]</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-eyebrow">Skill-based fantasy · Cloud 11 Circuit</p>
+    <p class="page-kicker" data-show-if-placeholder>Working title</p>
+    <h1 class="page-title"><em data-product-name>[Product Name]</em></h1>
+    <p class="page-desc">
+      A skill-based fantasy pickleball contest for Cloud 11 Seattle tournaments.
+      The Cloud 11 Circuit is a nine-event 2027 season in the Pacific Northwest.
+      Fans pick three pro teams. It is a contest, not a bet.
+    </p>
+    <p class="page-with">Built with Michael Chen and Peter Chen</p>
+
+    <div class="hero-metrics">
+      <div>
+        <strong>9</strong>
+        <span>Events on the<br>2027 circuit</span>
+      </div>
+      <div>
+        <strong>3</strong>
+        <span>Pro teams<br>on each entry</span>
+      </div>
+      <div>
+        <strong>Skill</strong>
+        <span>A contest,<br>not a bet</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <h2 class="section-title">How a team <em>scores</em></h2>
+    </div>
+    <p class="lede reveal">Pool finish, plus playoff finish, times a team multiplier.</p>
+    <div class="prose reveal">
+      <p>
+        Each picked team earns points from where it finishes the pool, plus points from where it finishes the playoff.
+        That total is multiplied by a team multiplier, so a favorite scores less and an underdog scores more.
+      </p>
+    </div>
+
+    <div class="boards reveal">
+      <div class="board">
+        <span class="board-tag">Pool points</span>
+        <h3>Pool finish</h3>
+        <p class="board-note">Points for where the team finishes its pool.</p>
+        <ol class="points">
+          <li><span class="place">1st</span><span class="pts">40</span></li>
+          <li><span class="place">2nd</span><span class="pts">30</span></li>
+          <li><span class="place">3rd</span><span class="pts">20</span></li>
+          <li><span class="place">4th</span><span class="pts">10</span></li>
+          <li><span class="place">5th – 6th</span><span class="pts zero">0</span></li>
+        </ol>
+      </div>
+      <div class="board">
+        <span class="board-tag">Playoff points</span>
+        <h3>Playoff finish</h3>
+        <p class="board-note">One of these, for how the team finishes the bracket.</p>
+        <ol class="points">
+          <li><span class="place">Quarterfinal loss</span><span class="pts">+10</span></li>
+          <li><span class="place">4th</span><span class="pts">+20</span></li>
+          <li><span class="place">3rd</span><span class="pts">+30</span></li>
+          <li><span class="place">Final loss</span><span class="pts">+35</span></li>
+          <li><span class="place">Win</span><span class="pts">+50</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="formula reveal">
+      <span class="part">( pool + playoff )</span>
+      <span class="op">×</span>
+      <span class="part">team multiplier</span>
+      <p class="formula-note">Favorites score less. Underdogs score more.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header reveal">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Sideout <em>Slam</em></h2>
+    </div>
+    <p class="slam-meta reveal">
+      <span>Proof of concept</span>
+      <span>Sunday, December 13, 2026</span>
+      <span>Men’s Doubles Pro</span>
+    </p>
+
+    <div class="results reveal">
+      <div class="result">
+        <div class="result-num">151.78</div>
+        <div class="result-label">Co-champions, tied</div>
+      </div>
+      <div class="result">
+        <div class="result-num">1.51</div>
+        <div class="result-label">Points by which 3rd place missed</div>
+      </div>
+    </div>
+    <div class="ran reveal">
+      <div>
+        <strong>16</strong>
+        <span>Entries, from 15 people</span>
+      </div>
+      <div>
+        <strong>Live</strong>
+        <span>Entry form for the contest</span>
+      </div>
+      <div>
+        <strong>Bracket</strong>
+        <span>Scoring computed from the official bracket</span>
+      </div>
+      <div>
+        <strong>Mobile</strong>
+        <span>A shareable results page</span>
+      </div>
+    </div>
+    <p class="event-note reveal">
+      <b>The tournament around it.</b>
+      Sideout Slam had 345 registered players, from 12 states and 3 countries.
+      The numbers above are the fantasy contest run inside that event, not the size of the draw.
+    </p>
+  </section>
+
+  <section class="next-band">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Rain City <em>Rumble</em></h2>
+    </div>
+    <div class="next-layout">
+      <div class="reveal">
+        <p class="next-kicker">Next · Cloud 11 Circuit season opener</p>
+        <p class="next-dates">Friday, January 22<br>to Sunday, January 24, 2027</p>
+      </div>
+      <div class="reveal">
+        <div class="divisions">
+          <span>Men’s Doubles Pro</span>
+          <span>Women’s Doubles Pro</span>
+          <span>Mixed Doubles Pro</span>
+        </div>
+        <p class="next-target">Expanding past the men’s-only proof of concept, targeting about 100 entries.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Follow them <em>all season</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>
+        The longer idea is a season leaderboard: pros ranked by points accumulated across the Cloud 11 Circuit, so fans can follow players all season, not just for a weekend.
+      </p>
+      <p>
+        Sideout Slam was one event. The board below is a picture of the full season — nine circuit events and example players. Playing more events means more chances to score, because pros can’t make every weekend.
+      </p>
+    </div>
+    <figure class="diagram reveal">
+      <div class="diagram-scroll">
+        <img
+          src="images/fantasy/season-leaderboard.png"
+          alt="Concept diagram of a Cloud 11 Circuit season leaderboard. Nine events, three example players, a season ranking, and a note that more events played means more chances to score. Marked as illustrative, not the proof of concept."
+          width="1920"
+          height="1080"
+        />
+      </div>
+      <a class="diagram-open" href="images/fantasy/season-leaderboard.png">Larger view</a>
+      <figcaption>
+        Concept diagram, December 13, 2026. Example players only — not Sideout Slam results, and not in the proof of concept.
+        A season total rewards attendance as well as performance, because pros can’t make every weekend.
+        The options shown for that bias are open; none are adopted.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="section-header reveal">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Product owner, <em>end to end</em></h2>
+    </div>
+    <div class="prose reveal" style="margin-bottom: 36px;">
+      <p>
+        I own the contest from the rules through the results page.
+        Michael Chen and Peter Chen are partners on it, including the multiplier.
+      </p>
+    </div>
+    <ul class="role-list reveal">
+      <li><span class="k">Contest design</span><span class="v">The contest itself, from the entry through the weekend.</span></li>
+      <li><span class="k">Scoring rules</span><span class="v">Pool points, playoff points, and how the two add.</span></li>
+      <li><span class="k">Multiplier</span><span class="v">The approach that scores favorites less and underdogs more, with Michael Chen and Peter Chen.</span></li>
+      <li><span class="k">Forms</span><span class="v">The live entry form used at Sideout Slam.</span></li>
+      <li><span class="k">Results</span><span class="v">Scoring from the official bracket, on a shareable mobile page.</span></li>
+      <li><span class="k">Player survey</span><span class="v">A survey of the players who entered.</span></li>
+    </ul>
+    <p class="closing-line reveal">A skill-based fantasy contest. Not betting.</p>
+  </section>
+
+  <footer>
+    <span class="footer-name">Alston Wang</span>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/alston-wang/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/wang.alston/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:alstonwang222@gmail.com">Email</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 Alston Wang</span>
+  </footer>
+
+  <script src="product-name.js"></script>
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('a, button, input').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; ring.style.opacity = '0.2'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = '32px'; ring.style.height = '32px'; ring.style.opacity = '0.4'; });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
