@@ -80,8 +80,11 @@
     }
     .nav-links {
       display: flex;
-      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px 40px;
       list-style: none;
+      min-width: 0;
     }
     .nav-links a {
       font-family: var(--mono);
@@ -348,7 +351,14 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 24px 28px; }
+      nav {
+        padding: 20px 24px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 14px 24px;
+      }
+      .nav-links { flex-wrap: wrap; gap: 12px 16px; justify-content: flex-end; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.08em; }
       .page-hero { padding: 120px 28px 60px; }
       .photo-section { padding: 64px 28px; }
       .landscape-strip {
@@ -361,6 +371,11 @@
       }
       footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 28px; }
       .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+    }
+    @media (max-width: 680px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .nav-links { justify-content: flex-start; }
+      .page-hero { padding-top: 168px; }
     }
   </style>
 </head>
@@ -376,7 +391,7 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="photography.html" class="active">Photography</a></li>
       <li><a href="remnant.html">Remnant</a></li>
-      <li><a href="stacked.html">Stacked</a></li>
+      <li><a href="fantasy.html" data-product-name>[Product Name]</a></li>
     </ul>
   </nav>
 
@@ -736,5 +751,6 @@
 
     buildGallery();
   </script>
+  <script src="product-name.js"></script>
 </body>
 </html>
