@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dink Draft — Alston Wang</title>
-  <meta name="description" content="Dink Draft is a skill-based fantasy pickleball contest for the Cloud 11 Circuit. Fans pick three pro teams. Built by Alston Wang with Michael Chen and Peter Chen." />
+  <meta name="description" content="Dink Draft is a skill-based fantasy pickleball contest for the Cloud 11 Circuit. Fans pick three pro teams." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
@@ -130,9 +130,9 @@
     }
     .hero-meta {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px 32px;
-      max-width: 960px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 40px;
+      max-width: 760px;
       margin-top: 48px;
       padding-top: 28px;
       border-top: 1px solid var(--line);
@@ -500,15 +500,6 @@
       letter-spacing: 0.1em;
       color: var(--accent);
     }
-    .role-list .with {
-      display: block;
-      margin-top: 4px;
-      font-family: var(--sans);
-      font-size: 0.84rem;
-      font-weight: 300;
-      line-height: 1.45;
-      color: #4A4845;
-    }
 
     /* ── REVEAL ── */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
@@ -556,7 +547,7 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 980px) {
-      .hero-meta { grid-template-columns: 1fr 1fr; }
+      .hero-meta { max-width: none; }
     }
     @media (max-width: 800px) {
       .poc-stats { grid-template-columns: 1fr 1fr; }
@@ -587,7 +578,22 @@
       .page-hero { padding: 128px 20px 40px; }
       section { padding: 56px 20px; }
       .section-header { gap: 16px; }
-      .hero-meta { grid-template-columns: 1fr 1fr; gap: 22px 18px; margin-top: 36px; }
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 32px;
+        padding-top: 0;
+        border-top: none;
+      }
+      .hero-meta > div {
+        display: grid;
+        grid-template-columns: 118px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .hero-meta dt { margin-bottom: 0; }
       .score-grid { grid-template-columns: 1fr; }
       .next-event { grid-template-columns: 1fr; }
       .role-list { grid-template-columns: 1fr; }
@@ -652,10 +658,6 @@
     <p class="stance">Skill-based contest · Not betting</p>
     <dl class="hero-meta">
       <div>
-        <dt>With</dt>
-        <dd>Michael Chen<br>and Peter Chen</dd>
-      </div>
-      <div>
         <dt>Role</dt>
         <dd>Product owner,<br>end to end</dd>
       </div>
@@ -685,7 +687,7 @@
         Dink Draft is a skill-based fantasy contest, not betting. A team earns
         points from its pool finish and its playoff finish. A team multiplier
         then scales that total, so a favorite scores less and an underdog scores
-        more. Built with Michael Chen and Peter Chen.
+        more.
       </p>
       <p class="pull">Know the players. Make the picks. Earn the win.</p>
     </div>
@@ -736,8 +738,7 @@
         <span class="chunk"><span class="op">×</span> Team multiplier</span>
       </div>
       <p>
-        Favorites are scaled down. Underdogs are scaled up. The multiplier
-        itself was worked out with Michael Chen and Peter Chen.
+        Favorites are scaled down. Underdogs are scaled up.
       </p>
     </div>
   </section>
@@ -848,10 +849,7 @@
     <ol class="role-list reveal">
       <li><span class="n">01</span><span>Contest design</span></li>
       <li><span class="n">02</span><span>Scoring rules</span></li>
-      <li>
-        <span class="n">03</span>
-        <span>Team multiplier<span class="with">With Michael Chen and Peter Chen</span></span>
-      </li>
+      <li><span class="n">03</span><span>Team multiplier</span></li>
       <li><span class="n">04</span><span>Entry form</span></li>
       <li><span class="n">05</span><span>Results experience</span></li>
       <li><span class="n">06</span><span>Player survey</span></li>
