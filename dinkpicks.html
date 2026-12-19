@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DinkPicks — Alston Wang</title>
+  <meta name="description" content="DinkPicks is a skill-based fantasy pickleball contest for the Cloud 11 Circuit. Fans pick three pro teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F2;
+      --ink: #1A1916;
+      --muted: #9A9690;
+      --accent: #C4571A;
+      --line: #E2DED8;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR ── */
+    * { cursor: none; }
+    #cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 32px; height: 32px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.4;
+      transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 56px;
+      background: rgba(247, 245, 242, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 160px 56px 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+    .page-title em { font-style: italic; color: var(--muted); }
+    .page-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #4A4845;
+      max-width: 560px;
+    }
+    .stance {
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 40px;
+      max-width: 760px;
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta dt {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero-meta dd {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 300;
+    }
+
+    .page-hero .page-eyebrow,
+    .page-hero .page-title,
+    .page-hero .page-desc,
+    .page-hero .stance,
+    .page-hero .hero-meta {
+      opacity: 0;
+      animation: fadeUp 1s ease forwards;
+    }
+    .page-hero .page-eyebrow { animation-delay: 0.1s; }
+    .page-hero .page-title   { animation-delay: 0.25s; }
+    .page-hero .page-desc    { animation-delay: 0.4s; }
+    .page-hero .stance       { animation-delay: 0.5s; }
+    .page-hero .hero-meta    { animation-delay: 0.6s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 56px; scroll-margin-top: 96px; }
+    section + section { border-top: 1px solid var(--line); }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .section-number {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .section-title em { font-style: italic; color: var(--muted); }
+
+    .prose { max-width: 640px; }
+    .prose p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: #4A4845;
+      margin-bottom: 22px;
+      text-wrap: pretty;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 400; color: var(--ink); }
+
+    .dateline {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .dateline span + span::before { content: " · "; }
+
+    /* ── PULL QUOTE ── */
+    .pull {
+      max-width: 720px;
+      margin: 40px 0 0;
+      padding-left: 28px;
+      border-left: 2px solid var(--accent);
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .prose .pull {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 36px 0 0;
+    }
+
+    /* ── SCORING ── */
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 8px;
+    }
+    .score-card { background: var(--bg); padding: 32px 32px 12px; }
+    .score-card .card-tag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .score-card .score-sub {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #4A4845;
+      margin-bottom: 18px;
+      max-width: 36ch;
+    }
+    table.points { width: 100%; border-collapse: collapse; }
+    table.points th,
+    table.points td {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: baseline;
+    }
+    table.points th {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+    }
+    table.points td {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 300;
+      line-height: 1;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula {
+      margin-top: 28px;
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      max-width: 100%;
+    }
+    .formula-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 22px;
+      margin-bottom: 14px;
+    }
+    .formula-line .chunk {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: 0.35em;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .formula-line .op {
+      font-family: var(--mono);
+      font-size: 0.72em;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .formula p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #4A4845;
+      max-width: 62ch;
+    }
+
+    /* ── PROOF STATS ── */
+    .stat-strip {
+      width: 100%;
+      max-width: 720px;
+      border-collapse: collapse;
+      margin: 28px 0 40px;
+    }
+    .stat-strip th,
+    .stat-strip td {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .stat-strip tr:last-child th,
+    .stat-strip tr:last-child td { border-bottom: 1px solid var(--line); }
+    .stat-strip th {
+      text-align: left;
+      font-weight: 300;
+      font-size: 0.98rem;
+      color: var(--ink);
+      padding-right: 24px;
+    }
+    .stat-strip th span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stat-strip td {
+      text-align: right;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    /* ── PHONE SHOTS ── */
+    .phones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 36px;
+      align-items: start;
+      max-width: 720px;
+      margin-top: 8px;
+    }
+    .phones figure { margin: 0; min-width: 0; }
+    .phone {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 16px 40px rgba(26, 25, 22, 0.06);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+    }
+    .phones figcaption {
+      margin-top: 14px;
+      max-width: 34ch;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #4A4845;
+    }
+
+    /* ── DECISIONS ── */
+    .decisions {
+      list-style: none;
+      max-width: 760px;
+      border-top: 1px solid var(--line);
+    }
+    .decisions li {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px 16px;
+      align-items: baseline;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .decisions .n {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .decisions h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .decisions p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #4A4845;
+      max-width: 62ch;
+    }
+
+    /* ── NEXT EVENT ── */
+    .next-event {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      gap: 36px 48px;
+      align-items: center;
+      border: 1px solid var(--line);
+      padding: 40px 44px;
+      max-width: 920px;
+    }
+    .event-dates {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+    .event-meta {
+      display: block;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .next-event h3 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 8px 0 14px;
+    }
+    .next-kicker {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .next-kicker span + span::before { content: " · "; }
+    .next-event p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #4A4845;
+      max-width: 46ch;
+    }
+
+    /* ── DIAGRAM ── */
+    .diagram-hint {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .diagram-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: #f4f7f4;
+      -webkit-overflow-scrolling: touch;
+    }
+    .diagram-scroll img {
+      display: block;
+      width: 1200px;
+      max-width: none;
+      height: auto;
+    }
+    .diagram-scroll:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+    figcaption {
+      margin-top: 16px;
+      max-width: 68ch;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #4A4845;
+    }
+
+    /* ── ROLE ── */
+    .role-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+    .role-list li {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 26px 36px 26px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+    .role-list li:nth-child(odd) {
+      border-right: 1px solid var(--line);
+      padding-right: 36px;
+    }
+    .role-list li:nth-child(even) { padding-left: 36px; }
+    .role-list .n {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── CLOSING ── */
+    .closing { text-align: center; padding: 110px 56px; }
+    .closing h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    .closing h2 em { font-style: italic; color: var(--muted); }
+    .closing p {
+      color: #4A4845;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name { font-family: var(--serif); font-size: 1rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 32px; list-style: none; }
+    .footer-links a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 980px) {
+      .hero-meta { max-width: none; }
+    }
+    @media (max-width: 800px) {
+      .phones { grid-template-columns: minmax(0, 420px); }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 20px 22px; }
+      .page-hero { padding: 132px 22px 48px; }
+      section { padding: 64px 22px; }
+      .closing { padding: 80px 22px; }
+      footer { padding: 40px 22px; flex-direction: column; gap: 24px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+      .score-card { padding: 24px 20px 8px; }
+      .formula { padding: 22px 20px; }
+      .next-event { padding: 28px 22px; gap: 22px; }
+      * { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 20px 14px;
+      }
+      .nav-links { gap: 12px 16px; flex-wrap: wrap; width: 100%; }
+      .nav-links a { font-size: 0.62rem; letter-spacing: 0.1em; }
+      .page-hero { padding: 128px 20px 40px; }
+      section { padding: 56px 20px; }
+      .section-header { gap: 16px; }
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 32px;
+        padding-top: 0;
+        border-top: none;
+      }
+      .hero-meta > div {
+        display: grid;
+        grid-template-columns: 118px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+      .hero-meta dt { margin-bottom: 0; }
+      .score-grid { grid-template-columns: 1fr; }
+      .next-event { grid-template-columns: 1fr; }
+      .role-list { grid-template-columns: 1fr; }
+      .role-list li,
+      .role-list li:nth-child(odd),
+      .role-list li:nth-child(even) {
+        padding: 20px 0;
+        border-right: none;
+      }
+      .diagram-hint { display: block; }
+      .pull { padding-left: 18px; }
+      table.points td { font-size: 1.65rem; }
+      .dateline, .next-kicker { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+      .dateline span + span::before, .next-kicker span + span::before { content: none; }
+      .formula-line .chunk:first-child { white-space: normal; flex-wrap: wrap; }
+    }
+    @media (min-width: 1200px) {
+      .diagram-bleed {
+        margin-left: -56px;
+        margin-right: -56px;
+      }
+      .diagram-scroll img { width: 100%; }
+    }
+    @media (hover: none) {
+      * { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .page-hero .page-eyebrow,
+      .page-hero .page-title,
+      .page-hero .page-desc,
+      .page-hero .stance,
+      .page-hero .hero-meta { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Alston Wang</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="remnant.html">Remnant</a></li>
+      <li><a href="dinkpicks.html" class="active">DinkPicks</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-eyebrow">Fantasy pickleball · Cloud 11 Circuit</p>
+    <h1 class="page-title">Dink<em>Picks</em></h1>
+    <p class="page-desc">
+      A skill-based fantasy pickleball contest for Cloud 11 Seattle tournaments.
+      Fans pick three pro teams. Points come from how those teams finish, then a
+      multiplier so favorites score less and underdogs score more.
+    </p>
+    <p class="stance">Skill-based contest · Not betting</p>
+    <dl class="hero-meta">
+      <div>
+        <dt>Role</dt>
+        <dd>Product owner,<br>end to end</dd>
+      </div>
+      <div>
+        <dt>Circuit</dt>
+        <dd>9 events<br>Pacific Northwest, 2027</dd>
+      </div>
+      <div>
+        <dt>First contest</dt>
+        <dd>Sideout Slam<br>December 13, 2026</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section id="contest">
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <h2 class="section-title">What it <em>is</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>
+        Fans pick three pro teams at a Cloud 11 Seattle tournament. The season
+        those tournaments belong to is the Cloud 11 Circuit: nine events in 2027,
+        across the Pacific Northwest.
+      </p>
+      <p>
+        DinkPicks is a skill-based fantasy contest, not betting. A team earns
+        points from its pool finish and its playoff finish. A team multiplier
+        then scales that total, so a favorite scores less and an underdog scores
+        more.
+      </p>
+      <p class="pull">Know the players. Make the picks. Earn the win.</p>
+    </div>
+  </section>
+
+  <section id="scoring">
+    <div class="section-header reveal">
+      <span class="section-number">02</span>
+      <h2 class="section-title">How points <em>work</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>
+        Two finishes are added. The sum is multiplied by a team multiplier.
+        The same finish is worth less on a favorite and more on an underdog.
+      </p>
+    </div>
+    <div class="score-grid reveal">
+      <div class="score-card">
+        <span class="card-tag">Pool finish</span>
+        <p class="score-sub">Points from where the team finishes in its pool.</p>
+        <table class="points">
+          <tbody>
+            <tr><th scope="row">1st</th><td>40</td></tr>
+            <tr><th scope="row">2nd</th><td>30</td></tr>
+            <tr><th scope="row">3rd</th><td>20</td></tr>
+            <tr><th scope="row">4th</th><td>10</td></tr>
+            <tr><th scope="row">5th–6th</th><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="score-card">
+        <span class="card-tag">Playoff finish</span>
+        <p class="score-sub">Added on top of the pool points.</p>
+        <table class="points">
+          <tbody>
+            <tr><th scope="row">Quarterfinal loss</th><td>+10</td></tr>
+            <tr><th scope="row">4th</th><td>+20</td></tr>
+            <tr><th scope="row">3rd</th><td>+30</td></tr>
+            <tr><th scope="row">Final loss</th><td>+35</td></tr>
+            <tr><th scope="row">Win</th><td>+50</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="formula reveal">
+      <div class="formula-line" aria-label="Pool finish plus playoff finish, multiplied by the team multiplier">
+        <span class="chunk">( Pool finish <span class="op">+</span> Playoff finish )</span>
+        <span class="chunk"><span class="op">×</span> Team multiplier</span>
+      </div>
+      <p>
+        Favorites are scaled down. Underdogs are scaled up.
+      </p>
+    </div>
+  </section>
+
+  <section id="sideout">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Proof of <em>concept</em></h2>
+    </div>
+    <p class="dateline reveal"><span>Sideout Slam</span><span>Sunday, December 13, 2026</span><span>Men's Doubles Pro</span></p>
+    <div class="prose reveal">
+      <p>
+        The first contest ran on the men's pro doubles draw. Fans entered on a
+        live form. Scores were computed from the official bracket. Results lived
+        on a page built to be opened and shared from a phone.
+      </p>
+    </div>
+    <table class="stat-strip reveal">
+      <tbody>
+        <tr>
+          <th scope="row">Entries</th>
+          <td>16</td>
+        </tr>
+        <tr>
+          <th scope="row">Players</th>
+          <td>15</td>
+        </tr>
+        <tr>
+          <th scope="row">Winning score<span>A tie, prize shared</span></th>
+          <td>151.78</td>
+        </tr>
+        <tr>
+          <th scope="row">Entry goal for Rain City Rumble</th>
+          <td>~100</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="phones reveal">
+      <figure>
+        <div class="phone">
+          <img
+            src="images/dinkpicks/entry-form.png"
+            width="780"
+            height="1772"
+            alt="Sideout Slam Fantasy entry form on a phone. The rules sit at the top: pick 3 teams, one from each seed group, with the prize, tiebreaker, and deadline. Below, each first-seed team shows a multiplier, pool points, and win points beside the names."
+            loading="lazy">
+        </div>
+        <figcaption>The entry form: rules sit next to each pick.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone">
+          <img
+            src="images/dinkpicks/results.png"
+            width="780"
+            height="1558"
+            alt="Sideout Slam Fantasy final results on a phone. D.A and M.N are tied at 151.78, A.G is at 150.27, and H.N and J.T are tied at 113.60. Each row shows rank, initials, and total."
+            loading="lazy">
+        </div>
+        <figcaption>Live results: rank, name and total first, math on demand.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Decisions and <em>tradeoffs</em></h2>
+    </div>
+    <ol class="decisions reveal">
+      <li>
+        <span class="n">01</span>
+        <div>
+          <h3>Multipliers instead of plain points</h3>
+          <p>Favorites score less and underdogs score more, so picking well beats picking the obvious favorites.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <div>
+          <h3>No bonus for winning your pool</h3>
+          <p>Kept the scoring to finish plus playoff run, so it stays easy to follow.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <div>
+          <h3>Turned down a bonus for stepping into a lower-rated event</h3>
+          <p>It would reward players for sandbagging and unbalance the brackets.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">04</span>
+        <div>
+          <h3>Ties</h3>
+          <p>Sideout Slam's tie was shared, not drawn. Future contests ask everyone to guess the final's total points, and the closest guess wins the tiebreak.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="next">
+    <div class="section-header reveal">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Next on the <em>calendar</em></h2>
+    </div>
+    <article class="next-event reveal">
+      <div>
+        <span class="event-dates">Jan 22–24</span>
+        <span class="event-meta">Friday – Sunday · 2027</span>
+      </div>
+      <div>
+        <p class="next-kicker"><span>Cloud 11 Circuit</span><span>Season opener</span></p>
+        <h3>Rain City Rumble</h3>
+        <p>
+          The contest opens up from men's doubles to Men's, Women's, and Mixed
+          Doubles Pro, targeting about 100 entries.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section id="season">
+    <div class="section-header reveal">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Follow them <em>all season</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>
+        The future of the contest is a season leaderboard: pros ranked by the
+        points they accumulate across the nine-event circuit, so a fan can follow
+        players from the opener through the last event.
+      </p>
+      <p class="pull">Pick your players. Follow them all season.</p>
+    </div>
+    <figure class="reveal" style="margin-top: 40px;">
+      <p class="diagram-hint">Swipe sideways to read the diagram</p>
+      <div class="diagram-bleed">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="Season leaderboard concept diagram. Scroll sideways if it is wider than the screen.">
+        <img
+          src="images/dinkpicks/season-leaderboard.png"
+          width="1920"
+          height="1080"
+          alt="Concept diagram of a season leaderboard for a nine-event Cloud 11 Circuit. Example players A, B, and C earn fantasy points at the events they play and show a dash where they do not. Ranked by season total, Player A has 402 points from 8 events, Player B 351 from 5, and Player C 182 from 4. An average-per-event comparison has Player B ahead. A note says more events played means more chances to score, and lists adjustments as options still under discussion, none adopted. Marked illustrative only, for future seasons, and skill-based."
+          loading="lazy">
+      </div>
+      </div>
+      <figcaption>
+        Example players and example scores for a future season, separate from
+        the Sideout Slam contest. The bar along the bottom names the attendance
+        question — more events played means more chances to score — and lists
+        adjustments that are still only options. None of them has been adopted.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="role">
+    <div class="section-header reveal">
+      <span class="section-number">07</span>
+      <h2 class="section-title">My <em>role</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>
+        Product owner, end to end — the contest, the scoring, the entry form,
+        the results page, and a survey of the players.
+      </p>
+    </div>
+    <ol class="role-list reveal">
+      <li><span class="n">01</span><span>Contest design</span></li>
+      <li><span class="n">02</span><span>Scoring rules</span></li>
+      <li><span class="n">03</span><span>Team multiplier</span></li>
+      <li><span class="n">04</span><span>Entry form</span></li>
+      <li><span class="n">05</span><span>Results experience</span></li>
+      <li><span class="n">06</span><span>Player survey</span></li>
+    </ol>
+  </section>
+
+  <section class="closing">
+    <div class="reveal">
+      <h2>Know the players.<br>Make the picks.<br><em>Earn the win.</em></h2>
+      <p>
+        A skill-based fantasy contest for the Cloud 11 Circuit.
+        Three pro teams. A season to follow them.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Alston Wang</span>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/alston-wang/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/wang.alston/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:alstonwang222@gmail.com">Email</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 Alston Wang</span>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) animateCursor();
+    document.querySelectorAll('a, button, input').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; ring.style.opacity = '0.2'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = '32px'; ring.style.height = '32px'; ring.style.opacity = '0.4'; });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      reveals.forEach(el => el.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
